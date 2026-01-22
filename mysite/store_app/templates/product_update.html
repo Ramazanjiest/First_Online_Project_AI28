@@ -1,0 +1,77 @@
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f8;
+    }
+
+    .container {
+        max-width: 600px;
+        margin: 50px auto;
+    }
+
+    .card {
+        background: #fff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    form p {
+        margin-bottom: 15px;
+    }
+
+    input, textarea, select {
+        width: 100%;
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+    }
+
+    .buttons {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .btn {
+        flex: 1;
+        padding: 10px;
+        border-radius: 6px;
+        border: none;
+        font-weight: bold;
+        cursor: pointer;
+        text-align: center;
+        text-decoration: none;
+    }
+
+    .save {
+        background: #4CAF50;
+        color: white;
+    }
+
+    .back {
+        background: #607D8B;
+        color: white;
+    }
+</style>
+
+<div class="container">
+    <div class="card">
+        <h2>Редактировать продукт</h2>
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <div class="buttons">
+                <button type="submit" class="btn save">💾 Save</button>
+                <a href="{% url 'product_detail' product_update.pk %}" class="btn back">← Back</a>
+            </div>
+        </form>
+    </div>
+</div>

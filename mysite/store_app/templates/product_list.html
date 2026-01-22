@@ -1,0 +1,83 @@
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f8;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: 40px auto;
+    }
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+
+    .create-btn {
+        padding: 10px 18px;
+        background: #4CAF50;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .create-btn:hover {
+        background: #43a047;
+    }
+
+    .product-card {
+        background: white;
+        padding: 20px;
+        margin-bottom: 15px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        transition: 0.3s;
+    }
+
+    .product-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+
+    .category {
+        color: #777;
+        font-size: 14px;
+        margin-bottom: 6px;
+    }
+
+    .product-name a {
+        font-size: 18px;
+        font-weight: bold;
+        color: #333;
+        text-decoration: none;
+    }
+
+    .product-name a:hover {
+        color: #4CAF50;
+    }
+</style>
+
+<div class="container">
+
+    <div class="header">
+        <h2>Список продуктов</h2>
+        <a href="{% url 'product_create' %}" class="create-btn">+ Create Product</a>
+    </div>
+
+    {% for i in products %}
+        <div class="product-card">
+            <div class="category">Категория: {{ i.category }}</div>
+            <div class="product-name">
+                <a href="{% url 'product_detail' i.pk %}">
+                    {{ i.product_name }}
+                </a>
+            </div>
+        </div>
+    {% endfor %}
+
+</div>

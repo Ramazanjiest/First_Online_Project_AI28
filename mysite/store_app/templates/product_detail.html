@@ -1,0 +1,101 @@
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f8;
+    }
+
+    .container {
+        max-width: 800px;
+        margin: 50px auto;
+    }
+
+    .product-detail {
+        background: white;
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    }
+
+    .product-image {
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    .product-image img {
+        max-width: 100%;
+        max-height: 300px;
+        border-radius: 10px;
+        object-fit: cover;
+    }
+
+    .product-info p {
+        font-size: 16px;
+        margin: 10px 0;
+    }
+
+    .label {
+        font-weight: bold;
+        color: #555;
+    }
+
+    .price {
+        font-size: 22px;
+        font-weight: bold;
+        color: #4CAF50;
+        margin-top: 15px;
+    }
+
+    .buttons {
+        display: flex;
+        gap: 12px;
+        margin-top: 30px;
+    }
+
+    .btn {
+        padding: 10px 18px;
+        border-radius: 6px;
+        text-decoration: none;
+        color: white;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .btn-back {
+        background: #607D8B;
+    }
+
+    .btn-update {
+        background: #2196F3;
+    }
+
+    .btn-delete {
+        background: #f44336;
+    }
+
+    .btn:hover {
+        opacity: 0.85;
+    }
+</style>
+
+<div class="container">
+    <div class="product-detail">
+
+        <div class="product-image">
+            <img src="{{ products.image.url }}" alt="{{ products.product_name }}">
+        </div>
+
+        <div class="product-info">
+            <p><span class="label">Категориясы:</span> {{ products.category }}</p>
+            <p><span class="label">Аты:</span> {{ products.product_name }}</p>
+            <p><span class="label">Описаниясы:</span> {{ products.description }}</p>
+            <p class="price">Баасы: {{ products.price }} сом</p>
+        </div>
+
+        <div class="buttons">
+            <a href="{% url 'product_list' %}" class="btn btn-back">← Back</a>
+            <a href="{% url 'product_update' products.pk %}" class="btn btn-update">✏ Update</a>
+            <a href="{% url 'product_delete' products.pk %}" class="btn btn-delete">🗑 Delete</a>
+        </div>
+
+    </div>
+</div>
